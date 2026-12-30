@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useContext, useState, useEffect, type ReactNode } from "react";
+import { createContext, useContext, useState, type ReactNode } from "react";
 import { DemoFormModal } from "@/components/DemoFormModal";
 
 interface DemoModalContextValue {
@@ -11,17 +11,6 @@ const DemoModalContext = createContext<DemoModalContextValue | null>(null);
 
 export function DemoModalProvider({ children }: { children: ReactNode }) {
   const [open, setOpen] = useState(false);
-
-  useEffect(() => {
-    const shown = sessionStorage.getItem("demo_modal_shown");
-    if (!shown) {
-      const timer = setTimeout(() => {
-        setOpen(true);
-        sessionStorage.setItem("demo_modal_shown", "true");
-      }, 5000);
-      return () => clearTimeout(timer);
-    }
-  }, []);
 
   return (
     <DemoModalContext.Provider value={{ openModal: () => setOpen(true) }}>

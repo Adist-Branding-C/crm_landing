@@ -70,6 +70,7 @@ export function DemoFormModal({ open, onClose }: DemoFormModalProps) {
           <button
             type="button"
             onClick={onClose}
+            aria-label="Close"
             className="w-8 h-8 flex items-center justify-center rounded-md hover:bg-[#f5f5f5] transition-colors"
           >
             <X className="w-5 h-5 text-[#666]" />
@@ -83,7 +84,7 @@ export function DemoFormModal({ open, onClose }: DemoFormModalProps) {
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="Rahul Sharma"
-              className="h-11 px-3 rounded-md border border-[#e4e5e6] text-sm text-[#1a1a1a] placeholder:text-[#999] focus:outline-none focus:border-[#2462ff] transition-colors"
+              className="h-11 px-3 rounded-md border border-[#e4e5e6] text-sm text-[#1a1a1a] placeholder:text-[#999] focus:outline-none focus:border-rust transition-colors"
             />
           </div>
           <div className="flex flex-col gap-1.5">
@@ -94,7 +95,7 @@ export function DemoFormModal({ open, onClose }: DemoFormModalProps) {
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
               placeholder="+91 98765 43210"
-              className="h-11 px-3 rounded-md border border-[#e4e5e6] text-sm text-[#1a1a1a] placeholder:text-[#999] focus:outline-none focus:border-[#2462ff] transition-colors"
+              className="h-11 px-3 rounded-md border border-[#e4e5e6] text-sm text-[#1a1a1a] placeholder:text-[#999] focus:outline-none focus:border-rust transition-colors"
             />
           </div>
           <div className="flex flex-col gap-1.5">
@@ -105,7 +106,7 @@ export function DemoFormModal({ open, onClose }: DemoFormModalProps) {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="rahul@company.com"
-              className="h-11 px-3 rounded-md border border-[#e4e5e6] text-sm text-[#1a1a1a] placeholder:text-[#999] focus:outline-none focus:border-[#2462ff] transition-colors"
+              className="h-11 px-3 rounded-md border border-[#e4e5e6] text-sm text-[#1a1a1a] placeholder:text-[#999] focus:outline-none focus:border-rust transition-colors"
             />
           </div>
           <div className="flex flex-col gap-1.5">
@@ -115,7 +116,7 @@ export function DemoFormModal({ open, onClose }: DemoFormModalProps) {
               value={company}
               onChange={(e) => setCompany(e.target.value)}
               placeholder="ABC Pvt. Ltd."
-              className="h-11 px-3 rounded-md border border-[#e4e5e6] text-sm text-[#1a1a1a] placeholder:text-[#999] focus:outline-none focus:border-[#2462ff] transition-colors"
+              className="h-11 px-3 rounded-md border border-[#e4e5e6] text-sm text-[#1a1a1a] placeholder:text-[#999] focus:outline-none focus:border-rust transition-colors"
             />
           </div>
           <div className="flex flex-col gap-1.5">
@@ -125,7 +126,7 @@ export function DemoFormModal({ open, onClose }: DemoFormModalProps) {
               value={teamSize}
               onChange={(e) => setTeamSize(e.target.value)}
               className={cn(
-                "h-11 px-3 rounded-md border border-[#e4e5e6] text-sm focus:outline-none focus:border-[#2462ff] transition-colors appearance-none bg-[#fff]",
+                "h-11 px-3 rounded-md border border-[#e4e5e6] text-sm focus:outline-none focus:border-rust transition-colors appearance-none bg-[#fff]",
                 teamSize ? "text-[#1a1a1a]" : "text-[#999]"
               )}
             >
@@ -145,7 +146,7 @@ export function DemoFormModal({ open, onClose }: DemoFormModalProps) {
           <button
             type="submit"
             disabled={submitting}
-            className="mt-2 h-12 rounded-md bg-[#1a1a1a] text-white font-medium text-sm hover:bg-[#333] transition-colors disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+            className="mt-2 h-12 rounded-md bg-cocoa text-white font-medium text-sm hover:bg-cocoa-light transition-colors disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2"
           >
             {submitting ? (
               <>

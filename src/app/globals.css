@@ -11,6 +11,16 @@
   --font-mono: "Geist Mono", "Geist Mono Fallback", ui-monospace, monospace;
   --font-heading: "Geist", "Geist Fallback", ui-sans-serif, system-ui, sans-serif;
 
+  /* Leadist landing palette */
+  --color-cocoa: #210a03;
+  --color-cocoa-light: #43200f;
+  --color-rust: #b04a24;
+  --color-amber-brand: #fba23a;
+  --color-sand: #faf7f5;
+  --color-blush: #f6ece6;
+  --color-mocha: #65534b;
+  --color-latte: #e9e1dc;
+
   --color-background-secondary: var(--background-secondary);
   --color-background-tertiary: var(--background-tertiary);
   --color-background-superlight: var(--background-superlight);

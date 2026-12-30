@@ -17,9 +17,9 @@ const details = [
   },
   {
     title: "Email",
-    description: "support@leadistcrm.com",
+    description: "info@adist.in",
     icon: Mail,
-    href: "mailto:support@leadistcrm.com",
+    href: "mailto:info@adist.in",
   },
   {
     title: "Hours",
@@ -50,7 +50,7 @@ export default function ContactPage() {
                 const content = (
                   <>
                     <div className="w-12 h-12 rounded-lg bg-[#f5f5f5] flex items-center justify-center shrink-0">
-                      <Icon className="w-6 h-6 text-[#2462ff]" />
+                      <Icon className="w-6 h-6 text-rust" />
                     </div>
                     <div className="flex flex-col gap-1">
                       <h3 className="text-lg font-medium text-[#1a1a1a]">

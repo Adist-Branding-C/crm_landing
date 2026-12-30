@@ -82,7 +82,7 @@ function PricingCard({ plan }: { plan: PricingPlan }) {
         <div className="flex items-center gap-2 text-[#5a5a5a] font-medium">
           {plan.name}
           {plan.badge && (
-            <span className="bg-[#2462ff] text-white text-xs rounded-full px-2 py-px">
+            <span className="bg-rust text-white text-xs rounded-full px-2 py-px">
               {plan.badge}
             </span>
           )}
@@ -176,7 +176,7 @@ export function PricingSection() {
       <FreePricingCard />
 
       <p className="text-center text-[17px] text-[#666] mt-10">
-        Enterprises can contact us at sales@leadistcrm.com for custom plans
+        Enterprises can contact us at info@adist.in for custom plans
         and features.
       </p>
     </section>
