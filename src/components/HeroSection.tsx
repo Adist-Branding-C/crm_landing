@@ -1,17 +1,10 @@
 import { Check } from "lucide-react";
+import { StaffDashboardScreen } from "@/components/AppScreens";
 import { DashboardMockup } from "@/components/DashboardMockup";
 import { DemoButton } from "@/components/DemoButton";
-import { PhoneMockup, type PhoneRow } from "@/components/PhoneMockup";
 
 const promises = ["7 days free trial", "Cancel anytime", "Android and iPhone apps"];
 const included = ["Unlimited leads", "Follow-up reminders", "30+ ready-made reports", "Excel export"];
-
-const followUps: PhoneRow[] = [
-  { name: "Ravi Kumar", detail: "Site visit", meta: "Today, 3:00 pm" },
-  { name: "Ananya Iyer", detail: "Pricing", meta: "Today, 4:30 pm" },
-  { name: "Mohammed Faisal", detail: "Demo", meta: "Today, 5:00 pm" },
-  { name: "Sneha Reddy", detail: "Documents", meta: "Today, 6:15 pm" },
-];
 
 export function HeroSection() {
   return (
@@ -45,12 +38,7 @@ export function HeroSection() {
         </div>
         <div className="relative mx-auto mt-9 h-[330px] max-w-[1180px] sm:mt-12 sm:h-auto sm:pr-[60px] lg:pr-[130px]">
           <DashboardMockup />
-          <PhoneMockup
-            title="Follow-ups"
-            subtitle="4 due today"
-            rows={followUps}
-            className="absolute bottom-[-90px] left-1/2 w-[256px] -translate-x-1/2 sm:right-0 sm:bottom-[-50px] sm:left-auto sm:w-[236px] sm:translate-x-0"
-          />
+          <StaffDashboardScreen className="absolute top-0 left-1/2 w-[256px] -translate-x-1/2 sm:top-auto sm:right-0 sm:bottom-[-90px] sm:left-auto sm:translate-x-0" />
         </div>
       </section>
       <section className="relative border-y border-latte bg-white px-5 py-[26px]">

@@ -1,5 +1,5 @@
 import { Check } from "lucide-react";
-import { PhoneMockup, type PhoneRow } from "@/components/PhoneMockup";
+import { AdminDashboardScreen, LeadsScreen } from "@/components/AppScreens";
 import { SectionHeading } from "@/components/SectionHeading";
 
 const points = [
@@ -7,14 +7,6 @@ const points = [
   "See today's follow-ups and which ones are overdue",
   "Lead score and lead age on every card",
   "Admin view of each staff member's activity",
-];
-
-const leads: PhoneRow[] = [
-  { name: "Ravi Kumar", detail: "Interested", meta: "Score 82, 2 days old" },
-  { name: "Ananya Iyer", detail: "New", meta: "Score 64, 3 days old" },
-  { name: "Mohammed Faisal", detail: "Follow up", meta: "Score 58, 6 days old" },
-  { name: "Sneha Reddy", detail: "Qualified", meta: "Score 77, 8 days old" },
-  { name: "Arun Das", detail: "New", meta: "Score 41, today" },
 ];
 
 export function MobileAppSection() {
@@ -36,12 +28,10 @@ export function MobileAppSection() {
             ))}
           </ul>
         </div>
-        <PhoneMockup
-          title="Leads"
-          subtitle="Sorted by last activity"
-          rows={leads}
-          className="-mb-[60px] w-[290px] self-end justify-self-center"
-        />
+        <div className="-mx-5 flex items-start snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-14 md:mx-0 md:gap-5 md:overflow-visible md:px-0 md:pb-[100px]">
+          <LeadsScreen className="w-[270px] shrink-0 snap-center" />
+          <AdminDashboardScreen className="w-[270px] shrink-0 snap-center md:hidden lg:mt-10 lg:block" />
+        </div>
       </div>
     </section>
   );
