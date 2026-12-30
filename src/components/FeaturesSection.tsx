@@ -1,152 +1,61 @@
-import Image from "next/image";
-import { cn } from "@/lib/utils";
-import type { FeatureItem } from "@/types/content";
+import { BarChart3, Clock, Filter, Kanban, MessageCircle, Users, type LucideIcon } from "lucide-react";
+import { SectionHeading } from "@/components/SectionHeading";
 
-const features: FeatureItem[] = [
+const features: { icon: LucideIcon; title: string; description: string }[] = [
   {
-    title: "Track every lead in real time",
+    icon: Filter,
+    title: "Capture leads from every source",
     description:
-      "See today's leads, hot leads, conversion rate, and pipeline value the moment you log in.",
-    image: "/images/leadistcrm/assets/features-img/feature1.png",
-    imageAlt: "Real-time lead tracking dashboard",
+      "Add leads by hand, import them in bulk or send them in by API, with the source saved on each one.",
   },
   {
-    title: "Spot leads slipping through the cracks",
-    description:
-      "Surface leads with no follow-up added or a missed next-follow-up date before they go cold.",
-    image: "/images/leadistcrm/assets/features-img/feature2.png",
-    imageAlt: "Leads with missed follow-ups",
+    icon: Clock,
+    title: "Never miss a follow-up",
+    description: "Set the next date on every lead and see which ones are due, overdue or have none.",
   },
   {
-    title: "Get notified the moment something happens",
-    description:
-      "Every call, remark, status change, and task update lands in a live activity feed.",
-    image: "/images/leadistcrm/assets/features-img/feature4.png",
-    imageAlt: "Live activity feed",
-    ctaLabel: "Learn more",
+    icon: Kanban,
+    title: "Run your own pipeline",
+    description: "Add, reorder and colour-code stages to match how your team actually sells.",
   },
   {
-    title: "Reports, without the spreadsheet chaos",
-    description:
-      "30+ built-in reports (lead status, source-wise, call feedback, staff attendance) exportable to Excel in one click.",
-    image: "/images/leadistcrm/assets/features-img/feature3.png",
-    imageAlt: "Built-in CRM reports",
+    icon: MessageCircle,
+    title: "Reach leads on WhatsApp and email",
+    description: "Pick any group of leads and send a campaign from your saved templates.",
   },
   {
-    title: "Every lead's full contact card in one place",
+    icon: BarChart3,
+    title: "Get reports without the work",
     description:
-      "Name, phone, location, purpose, source, assigned agent, and next follow-up are all one click away.",
-    image: "/images/leadistcrm/assets/features-img/feature5.png",
-    imageAlt: "Lead contact card",
+      "Lead status, sources, calls, staff attendance and conversion, exported to Excel in one click.",
   },
   {
-    title: "Outreach at scale, on autopilot",
-    description:
-      "Build a campaign from any lead filter, then reach every lead by email or WhatsApp using saved templates.",
-    image:
-      "/images/leadistcrm/assets/features-img/feature6.png",
-    imageAlt: "Email and WhatsApp campaign builder",
-  },
-  {
-    title: "See how every agent stacks up",
-    description:
-      "Compare conversion rate, deals closed, and revenue per staff member side by side.",
-    image: "/images/leadistcrm/assets/features-img/feature7.png",
-    imageAlt: "Staff performance comparison",
-    ctaLabel: "View live demo",
-  },
-  {
-    title: "Never lose a remark or note again",
-    description:
-      "Every call note and status update is logged against the lead, with who added it and when.",
-    image: "/images/leadistcrm/assets/features-img/feature8.png",
-    imageAlt: "Lead activity and notes log",
-    ctaLabel: "View live demo",
-  },
-  {
-    title: "Know which sources actually convert",
-    description:
-      "See which channel, such as Facebook, referral, or walk-in, is really turning into won deals, not just raw leads.",
-    image: "/images/leadistcrm/assets/features-img/feature9.png",
-    imageAlt: "Lead source conversion analytics",
-  },
-  {
-    title: "Track leads and field staff by location",
-    description:
-      "See where your leads are concentrated and where field agents checked in today.",
-    image: "/images/leadistcrm/assets/features-img/feature10.png",
-    imageAlt: "Lead and field-staff location map",
+    icon: Users,
+    title: "Give each person the right access",
+    description: "Set up staff, roles, departments and branches, and control who sees what.",
   },
 ];
 
-function FeatureCard({
-  feature,
-  index,
-  total,
-}: {
-  feature: FeatureItem;
-  index: number;
-  total: number;
-}) {
-  const isLeftColumn = index % 2 === 0;
-  const isLastRow = index >= total - 2;
-  const isLastMobile = index === total - 1;
-
-  return (
-    <div
-      className={cn(
-        "flex flex-col",
-        isLeftColumn && "md:border-r md:border-r-[#e4e5e6]",
-        !isLastRow && "md:border-b md:border-b-[#e4e5e6]",
-        !isLastMobile && "border-b border-b-[#e4e5e6] md:border-b-0"
-      )}
-    >
-      <div className="flex flex-col gap-[14px] px-8 py-7">
-        <h2 className="font-[Geist] text-[22px] font-semibold leading-[28px] tracking-[-0.4px] text-black">
-          {feature.title}
-        </h2>
-        <p className="font-[Inter] text-[15px] font-normal leading-[24.75px] text-gray-600">
-          {feature.description}
-        </p>
-        {feature.ctaLabel && (
-          <a
-            href={feature.ctaHref ?? "#"}
-            className="text-sm font-medium text-[#2462ff] hover:underline"
-          >
-            {feature.ctaLabel}
-          </a>
-        )}
-      </div>
-      <div className="flex aspect-[540/320] h-auto w-full items-center justify-center overflow-hidden md:aspect-auto md:h-[320px]">
-        <Image
-          src={feature.image}
-          alt={feature.imageAlt}
-          width={540}
-          height={320}
-          className="h-full w-full object-cover"
-        />
-      </div>
-    </div>
-  );
-}
-
 export function FeaturesSection() {
   return (
-    <section>
-      <div className="mx-auto max-w-[1080px] border-l border-r border-[#e4e5e6]">
-        <div className="grid grid-cols-1 md:grid-cols-2">
-          {features.map((feature, index) => (
-            <FeatureCard
-              key={feature.title}
-              feature={feature}
-              index={index}
-              total={features.length}
-            />
+    <section id="features" className="scroll-mt-[77px] bg-white px-5 py-14 md:py-[100px]">
+      <div className="mx-auto max-w-[1180px]">
+        <SectionHeading
+          title="Everything between the first enquiry and the won deal"
+          description="One system for the whole team, set up around the way you already sell."
+        />
+        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {features.map((feature) => (
+            <div key={feature.title} className="rounded-xl border border-latte p-[26px]">
+              <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-blush">
+                <feature.icon className="h-5 w-5 text-rust" aria-hidden="true" />
+              </div>
+              <h3 className="font-heading text-[19px] leading-snug font-semibold text-cocoa">{feature.title}</h3>
+              <p className="mt-1.5 text-base leading-relaxed text-mocha">{feature.description}</p>
+            </div>
           ))}
         </div>
       </div>
     </section>
   );
 }
-
-export default FeaturesSection;

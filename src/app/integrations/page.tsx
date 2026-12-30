@@ -78,7 +78,7 @@ export default function IntegrationsPage() {
                     className="bg-white rounded-lg p-6 flex items-start gap-4 shadow-[0_-1px_1px_0_rgba(0,0,0,0.08),0_1px_1px_0_rgba(0,0,0,0.16),0_1px_4px_0_rgba(0,0,0,0.08)]"
                   >
                     <div className="w-12 h-12 rounded-lg bg-[#f5f5f5] flex items-center justify-center shrink-0">
-                      <Icon className="w-6 h-6 text-[#2462ff]" />
+                      <Icon className="w-6 h-6 text-rust" />
                     </div>
                     <div className="flex flex-col gap-1">
                       <h3 className="text-lg font-medium text-[#1a1a1a]">

@@ -1,105 +1,52 @@
-"use client";
-
-import { useState } from "react";
-import { CircleHelp, CirclePlus } from "lucide-react";
-import { cn } from "@/lib/utils";
+import { Plus } from "lucide-react";
+import { SectionHeading } from "@/components/SectionHeading";
 import type { FaqItem } from "@/types/content";
 
 const faqs: FaqItem[] = [
   {
-    question: "What is Leadist?",
-    answer:
-      "Leadist is an all-in-one CRM for capturing leads, assigning follow-ups, running campaigns, and tracking deals through a visual pipeline, with reporting built in.",
-  },
-  {
-    question: "How is Leadist different from a spreadsheet?",
-    answer:
-      "Automatic follow-up reminders, full activity logs, role-based access, and 30+ ready-made reports, with no manual upkeep.",
-  },
-  {
     question: "Where can leads come from?",
     answer:
-      "Manual entry, bulk import, or API. Sources like Facebook, referral, or walk-in are fully customizable in settings.",
+      "Manual entry, bulk import or API. Sources such as Facebook, referral or walk-in can be changed in settings.",
   },
   {
-    question: "Can I customize my sales pipeline?",
-    answer:
-      "Yes. Add, reorder, and color-code pipeline stages to match how your team actually sells.",
+    question: "Is there a mobile app?",
+    answer: "Yes. Leadist is available for Android and iPhone.",
   },
   {
-    question: "Does Leadist support multiple staff, roles, and branches?",
-    answer:
-      "Yes. Staff, Roles & Permissions, Departments, Branches, and Work Modes are all built in.",
+    question: "Can I change the pipeline stages?",
+    answer: "Yes. Add, reorder and colour-code stages to match how your team sells.",
   },
   {
-    question: "Can I send emails and WhatsApp messages from Leadist?",
-    answer:
-      "Yes, via your own mail configuration, saved email templates, and WhatsApp templates.",
+    question: "Does it support several staff and branches?",
+    answer: "Yes. Staff, roles and permissions, departments and branches are built in.",
   },
   {
-    question: "What reports does Leadist provide?",
-    answer:
-      "Lead status, source-wise, call activity, staff attendance, deal-by-stage, and conversion reports, all exportable to Excel.",
+    question: "Can I send WhatsApp messages and emails?",
+    answer: "Yes, using WhatsApp templates, saved email templates and your own mail settings.",
   },
   {
-    question: "Is my data secure, and can I recover deleted records?",
+    question: "Who can see my data?",
     answer:
-      "Role-based permissions control who sees what, and deleted leads/deals can be recovered from the audit trail.",
+      "Role-based permissions control who sees what, and deleted leads and deals can be recovered from the audit trail.",
   },
 ];
 
-function FaqAccordionItem({ faq }: { faq: FaqItem }) {
-  const [open, setOpen] = useState(false);
-
-  return (
-    <div className="border-r border-b border-black/[0.08]">
-      <button
-        type="button"
-        onClick={() => setOpen((o) => !o)}
-        aria-expanded={open}
-        className="flex w-full items-center justify-between gap-3 px-6 py-4 text-left"
-      >
-        <span className="flex items-center gap-2 text-base font-medium text-[#1a72f5]">
-          <CircleHelp className="h-4 w-4 shrink-0 text-[#278eff]" />
-          {faq.question}
-        </span>
-        <CirclePlus
-          className={cn(
-            "h-6 w-6 shrink-0 text-[#fe4a23] transition-transform duration-300",
-            open && "rotate-45"
-          )}
-        />
-      </button>
-      <div
-        className="grid transition-[grid-template-rows] duration-300"
-        style={{ gridTemplateRows: open ? "1fr" : "0fr" }}
-      >
-        <div className="overflow-hidden">
-          <p className="px-6 pb-4 text-sm leading-6 text-[#3a3a3a]">
-            {faq.answer}
-          </p>
-        </div>
-      </div>
-    </div>
-  );
-}
-
 export function FAQSection() {
   return (
-    <section className="bg-[#e6f4ff] px-4 pb-20 pt-20">
-      <div className="mb-10 flex flex-col items-center gap-2 text-center">
-        <h2 className="font-heading text-[36px] font-medium text-black">
-          Have any questions?
-        </h2>
-        <p className="mx-auto max-w-[500px] text-[17px] text-[#666]">
-          Everything you need to know about running your sales pipeline in
-          Leadist.
-        </p>
-      </div>
-      <div className="mx-auto grid max-w-[1080px] grid-cols-1 border-l border-t border-black/[0.08] md:grid-cols-2">
-        {faqs.map((faq) => (
-          <FaqAccordionItem key={faq.question} faq={faq} />
-        ))}
+    <section id="faq" className="scroll-mt-[77px] bg-sand px-5 py-14 md:py-[100px]">
+      <div className="mx-auto grid max-w-[1180px] gap-7 lg:grid-cols-[4fr_8fr] lg:gap-11">
+        <SectionHeading title="Questions before you start" />
+        <div>
+          {faqs.map((faq, index) => (
+            <details key={faq.question} open={index === 0} className="group border-b border-latte">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-[18px] font-heading text-lg font-semibold text-cocoa [&::-webkit-details-marker]:hidden">
+                {faq.question}
+                <Plus className="h-5 w-5 shrink-0 text-rust transition-transform group-open:rotate-45" aria-hidden="true" />
+              </summary>
+              <p className="pr-10 pb-5 text-[17px] leading-relaxed text-mocha">{faq.answer}</p>
+            </details>
+          ))}
+        </div>
       </div>
     </section>
   );
